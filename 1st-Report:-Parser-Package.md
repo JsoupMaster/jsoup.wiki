@@ -170,3 +170,32 @@ tags를 항상 compile time에 미리 생성해둘 필요가 있나?
 memory를 과하게 차지하나?
 multi thread 측면에서도 해결할 수 있고, 메모리도 미리 차지 하지 않게 하는 방식으로
 바꾸는게 더 좋을까?(우리가 배운 가장 좋은 singleton 구현 방법으로)
+
+### Facade pattern
+#### Parser
+![Parser Class Diagram Facade](https://user-images.githubusercontent.com/47529632/69897705-f08ac280-1392-11ea-81a6-f7103423cb5e.jpg)
+
+
+
+##### description(+ reason)
+* Singleton : Tag
+ * Reason : All objects are created statically.
+
+싱글톤 패턴의 경우, One of a Kind Oject를 만드는 것이 목적이다.<br>
+외부에서 객체를 생성하지 못하게 하고, 객체를 단 한번만 생성하여 초기화 시키는 패턴이다.<br>
+즉, 특정 객체 생성에 제한을 두는 패턴이다.<br><br>
+Tag 클래스 또한 생성자를 private으로 선언하여 외부에서 객체를 생성하는 것을 막고, <br>
+내부에서 static 배열에 정의된 tagName들 만으로 태그 object들을 만든 후, <br>
+그것을 tag 객체 생성 전 단 한번, 하나만 만들어진 private으로 선언된 hashmap에 넣어놓고 <br>
+외부에서 valueOf 등의 메소드로 단 한번 초기화된 '태그 hashmap'(tags)에 접근하는 방식으로 구현되어 있다. <br>
+
+##### Problems
+tags를 static 변수로 선언 후 compile time에 바로 초기화 하여,<br>
+multi thread 측면에서 문제는 없지만, tag가 필요하지 않은 상황에서<br>
+memory를 과하게 차지할 수 있다는 단점이 존재 가능.<br>
+
+##### 궁금증
+tags를 항상 compile time에 미리 생성해둘 필요가 있나?
+memory를 과하게 차지하나?
+multi thread 측면에서도 해결할 수 있고, 메모리도 미리 차지 하지 않게 하는 방식으로
+바꾸는게 더 좋을까?(우리가 배운 가장 좋은 singleton 구현 방법으로)
