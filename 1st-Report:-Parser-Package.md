@@ -137,7 +137,7 @@ XmlTreeBuilder에는 왜 state pattern 안썼는지. <br>
 
 ### Singleton pattern
 #### Tag
-![Class Diagram of Tag](https://user-images.githubusercontent.com/47529632/69896307-4b1b2300-1381-11ea-94cc-ee7fa92b3449.PNG)
+![Class Diagram of Tag](https://user-images.githubusercontent.com/47529632/69899408-bdebc480-13a8-11ea-8e52-ba3946a5c2cb.PNG)
 
 #### Tag Class
 ##### Implemetation of singleton pattern. 
