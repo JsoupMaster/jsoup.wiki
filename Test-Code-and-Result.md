@@ -2,12 +2,128 @@
 
 ![테스트 코드 위치](https://user-images.githubusercontent.com/47529632/70325063-749de800-1874-11ea-9623-7cb07133e6bb.PNG)
 
-## Unit Test 
+## Total Test Result
 
-** 해당 링크로 들어가서 잠시 기다리시면 해당 코드 부분으로 이동된다.
-### src/test/java/org/jsoup/nodes/ElementTest.java
+모든 unit test 정상적으로 동과한다.
 
-[ElementTest 수정사항 보기](https://github.com/JsoupMaster/jsoup/commit/fa0c345e728133dbd3d3716cc953b32f6594bf2a#diff-3cfacf8ca025e4dd7790f4d041f8a1db)
+![Total Test Result](https://user-images.githubusercontent.com/47529632/70300867-09382400-183c-11ea-8d5a-1cd020627c40.png)
+
+## Unit Test for Pattern Improvement
+
+### 수정한 `NodeTraversor` 위한 Unit Test
+
+```java
+@Test
+    public void tailFirstPreorderFilterVisit() {
+        Document doc = Jsoup.parse("<div><p>Hello</p></div><div>There</div>");
+        final StringBuilder accum = new StringBuilder();
+        NodeTraversor nodeTraversor = new TailFirstPreorderNodeTraversor();
+        nodeTraversor.filter(new NodeFilter() {
+            @Override
+            public FilterResult head(Node node, int depth) {
+                accum.append("<").append(node.nodeName()).append(">");
+                return FilterResult.CONTINUE;
+            }
+
+            @Override
+            public FilterResult tail(Node node, int depth) {
+                accum.append("</").append(node.nodeName()).append(">");
+                return FilterResult.CONTINUE;
+            }
+        }, doc.select("div"));
+        assertEquals("</div></#text><#text><div></div></p></#text><#text><p><div>", accum.toString());
+    }
+
+    @Test
+    public void tailFirstPreorderFilterSkipChildren() {
+        Document doc = Jsoup.parse("<div><p>Hello</p></div><div>There</div>");
+        final StringBuilder accum = new StringBuilder();
+        NodeTraversor nodeTraversor = new TailFirstPreorderNodeTraversor();
+        nodeTraversor.filter(new NodeFilter() {
+            @Override
+            public FilterResult head(Node node, int depth) {
+                accum.append("<").append(node.nodeName()).append(">");
+                return FilterResult.CONTINUE;
+            }
+
+            @Override
+            public FilterResult tail(Node node, int depth) {
+                accum.append("</").append(node.nodeName()).append(">");
+                // OMIT contents of p:
+                return ("p".equals(node.nodeName())) ? FilterResult.SKIP_CHILDREN : FilterResult.CONTINUE;
+            }
+        }, doc.select("div"));
+        assertEquals("</div></#text><#text><div></div></p><p><div>", accum.toString());
+    }
+
+    @Test
+    public void tailFirstPreorderFilterSkipEntirely() {
+        Document doc = Jsoup.parse("<div><p>Hello</p></div><div>There</div>");
+        final StringBuilder accum = new StringBuilder();
+        NodeTraversor nodeTraversor = new TailFirstPreorderNodeTraversor();
+        nodeTraversor.filter(new NodeFilter() {
+            @Override
+            public FilterResult head(Node node, int depth) {
+                accum.append("<").append(node.nodeName()).append(">");
+                return FilterResult.CONTINUE;
+            }
+
+            @Override
+            public FilterResult tail(Node node, int depth) {
+                // OMIT p:
+                if ("p".equals(node.nodeName()))
+                    return FilterResult.SKIP_ENTIRELY;
+                accum.append("</").append(node.nodeName()).append(">");
+                return FilterResult.CONTINUE;
+            }
+        }, doc.select("div"));
+        assertEquals("</div></#text><#text><div></div><div>", accum.toString());
+    }
+
+    @Test
+    public void tailFirstPreorderFilterRemove() {
+        Document doc = Jsoup.parse("<div><p>Hello</p></div><div>There be <b>bold</b></div>");
+        NodeTraversor nodeTraversor = new TailFirstPreorderNodeTraversor();
+        nodeTraversor.filter(new NodeFilter() {
+            @Override
+            public FilterResult head(Node node, int depth) {
+                // Delete "p" in head:
+                return ("p".equals(node.nodeName())) ? FilterResult.REMOVE : FilterResult.CONTINUE;
+            }
+
+            @Override
+            public FilterResult tail(Node node, int depth) {
+                // Delete "b" in tail:
+                return ("b".equals(node.nodeName())) ? FilterResult.REMOVE : FilterResult.CONTINUE;
+            }
+        }, doc.select("div"));
+        assertEquals("<div></div>\n<div>\n There be \n</div>", doc.select("body").html());
+    }
+
+    @Test
+    public void tailFirstPreorderFilterStop() {
+        Document doc = Jsoup.parse("<div><p>Hello</p></div><div>There</div>");
+        final StringBuilder accum = new StringBuilder();
+        NodeTraversor nodeTraversor = new TailFirstPreorderNodeTraversor();
+        nodeTraversor.filter(new NodeFilter() {
+            @Override
+            public FilterResult head(Node node, int depth) {
+                accum.append("<").append(node.nodeName()).append(">");
+                return FilterResult.CONTINUE;
+            }
+
+            @Override
+            public FilterResult tail(Node node, int depth) {
+                accum.append("</").append(node.nodeName()).append(">");
+                // Stop after p.
+                return ("p".equals(node.nodeName())) ? FilterResult.STOP : FilterResult.CONTINUE;
+            }
+        }, doc.select("div"));
+        assertEquals("</div></#text><#text><div></div></p>", accum.toString());
+    }
+```
+
+**  Strategy Pattern 적용한 후 따라서 부분 test case를 수정한다. 해당 링크로 들어가서 잠시 기다리시면 해당 코드 부분으로 이동된다.
 
 ### src/test/java/org/jsoup/nodes/NodeTest.java
 
@@ -29,9 +145,10 @@
 
 [TraversorTest Test Case 이름 수정사항 보기](https://github.com/JsoupMaster/jsoup/commit/29564ba674d09a22a5ffe297f72cb96e6516165c#diff-7fb207a9cbf81cc66e80967685c5aa36)
 
+## Unit test for Extension
 
+### `DownloaderFactoryTest` Unit Test
 
-## Unit test ofr DownloaderFactory
 ``` java
 package org.jsoup.downloader;
 
@@ -61,7 +178,7 @@ public class DownloaderFactoryTest {
 }
 ```
 
-## Unit Test for Downloader
+### `UrlsDownloader` Unit Test
 
 ```java
 package org.jsoup.downloader;
@@ -114,25 +231,11 @@ public class DownloaderTest {
 }
 ```
 
-현재 DownloaderTest의 경우 이름을 DepthOneCrawler로 바꾸었다.
-
-[DownloaderTest 수정사항 보기](https://github.com/JsoupMaster/jsoup/commit/832a9628357eafea862812976670c620c6d6fdb4#diff-adeb6dc18e8726c9e2c93f65adfd6732)
-
-
-
-## Total Test Result
-
-![Total Test Result](https://user-images.githubusercontent.com/47529632/70300867-09382400-183c-11ea-8d5a-1cd020627c40.png)
-
-## DownloaderFactory unit test code
-
-<img width="787" alt="Downloader Factory unit test code" src="https://user-images.githubusercontent.com/47529632/70314699-60012600-185b-11ea-8627-941760f1854b.png">
-
-## All unit tests passed
-
 <img width="630" alt="All unit tests result(gw)" src="https://user-images.githubusercontent.com/47529632/70314702-60012600-185b-11ea-834a-b2ad35b82083.png">
 
-## Example code for our downloader
+### Example Code for Other `Downloader`
+
+`ImageDownloader`, `HtmlDownloader`는 unit test를 동해 확인하기 워려워서 실제 download내용으로 제시한다.
 
 <img width="574" alt="Downloader Example code" src="https://user-images.githubusercontent.com/47529632/70314697-5f688f80-185b-11ea-8c64-4d9c0370dc3e.png">
 
@@ -140,11 +243,11 @@ public class DownloaderTest {
 
 <img width="699" alt="downloaded images" src="https://user-images.githubusercontent.com/47529632/70314695-5f688f80-185b-11ea-9fa3-64d5b194342e.png">
 
-## Downloaded urls
+#### Downloaded URLs
 
 <img width="620" alt="downloaded urls" src="https://user-images.githubusercontent.com/47529632/70314696-5f688f80-185b-11ea-8d5f-1438c9300b91.png">
 
-## Downloaded HTML files
+#### Downloaded HTML files
 
 <img width="681" alt="downloaded html files" src="https://user-images.githubusercontent.com/47529632/70314694-5f688f80-185b-11ea-8260-aa1cf04e8ab1.png">
 
