@@ -13,12 +13,18 @@
 ### 프로젝트 progress history 스크린샷
 
 이슈
+
 ![Github Issue Image](https://user-images.githubusercontent.com/47529632/70294133-df740280-1825-11ea-96cf-370de96b942b.PNG)
 
 풀리퀘스트
+
 ![Github Pull Request Image](https://user-images.githubusercontent.com/47529632/70294132-dedb6c00-1825-11ea-9977-2221f63537ed.PNG)
 
 위키
+
+![Github Wiki](https://user-images.githubusercontent.com/47529632/70323152-69948900-186f-11ea-8893-fc973d52c881.PNG)
+
+![Github Wiki List](https://user-images.githubusercontent.com/47529632/70323150-68fbf280-186f-11ea-8cd2-eba4e9fce054.PNG)
 
 
 ### 팀원별 기여를 잘 나타낼 수 있는 각종 자료
