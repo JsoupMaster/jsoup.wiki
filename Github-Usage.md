@@ -22,7 +22,7 @@
 
 위키
 
-![Github Wiki](https://user-images.githubusercontent.com/47529632/70323152-69948900-186f-11ea-8893-fc973d52c881.PNG)
+![Github Wiki](https://user-images.githubusercontent.com/47529632/70323313-d1e36a80-186f-11ea-8b4b-6b128273ef8e.PNG)
 
 ![Github Wiki List](https://user-images.githubusercontent.com/47529632/70323150-68fbf280-186f-11ea-8cd2-eba4e9fce054.PNG)
 
