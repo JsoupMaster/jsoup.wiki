@@ -16,27 +16,27 @@
 
 ## 이미 적용 되어 있는 디자인 패턴 
 
-[State Pattern Page](https://github.com/JsoupMaster/jsoup/wiki/State-Pattern)
+[State Pattern](https://github.com/JsoupMaster/jsoup/wiki/State-Pattern)
 
-[Strategy Pattern Page](https://github.com/JsoupMaster/jsoup/wiki/Strategy-Pattern)
+[Strategy Pattern](https://github.com/JsoupMaster/jsoup/wiki/Strategy-Pattern)
 
-[Singleton Pattern Page](https://github.com/JsoupMaster/jsoup/wiki/Singleton-Pattern)
+[Singleton Pattern](https://github.com/JsoupMaster/jsoup/wiki/Singleton-Pattern)
 
-[Iterator Pattern Page](https://github.com/JsoupMaster/jsoup/wiki/Iterator-Pattern)
+[Iterator Pattern](https://github.com/JsoupMaster/jsoup/wiki/Iterator-Pattern)
 
-[Facade Pattern Page](https://github.com/JsoupMaster/jsoup/wiki/Facade-Pattern)
+[Facade Pattern](https://github.com/JsoupMaster/jsoup/wiki/Facade-Pattern)
 
-[Composite Pattern Page](https://github.com/JsoupMaster/jsoup/wiki/Composite-Pattern)
+[Composite Pattern](https://github.com/JsoupMaster/jsoup/wiki/Composite-Pattern)
 
-[Template Method Pattern Page](https://github.com/JsoupMaster/jsoup/wiki/Template-Method-Pattern)
+[Template Method Pattern](https://github.com/JsoupMaster/jsoup/wiki/Template-Method-Pattern)
 
 ## 수행한 기능 확장 및 설계 개선
 
-[Improvement Page](https://github.com/JsoupMaster/jsoup/wiki/Improvement)
+[Improvement](https://github.com/JsoupMaster/jsoup/wiki/Improvement)
 
 ## 테스트 수행 내역
 
-[Test Code and Result Page](https://github.com/JsoupMaster/jsoup/wiki/Test-Code-and-Result)
+[Test Code and Result](https://github.com/JsoupMaster/jsoup/wiki/Test-Code-and-Result)
 
 ## GitHub 프로젝트 활용 요약
 
