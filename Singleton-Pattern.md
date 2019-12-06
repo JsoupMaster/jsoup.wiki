@@ -131,7 +131,7 @@ public static Tag valueOf(String tagName, ParseSettings settings) {
     }
 ```
 
-위와 같이 valueOf를 했을 때, 미리 컴파일 타임에 생성해두지 않은 tag이면 해당 태그 객체를 생성하여 반환해준다. 
+위와 같이 `valueOf`를 했을 때, 미리 컴파일 타임에 생성해두지 않은 tag이면 해당 태그 객체를 생성하여 반환해준다. 
 
 하지만 이렇게 새로운 tag에 대해서는 한번만 생성하지 않고, 그때 그때 생성하여 반환해준다면, 같은 여러 tag 객체들이 생길 것이며 이는 singleton 패턴을 사용한 장점이 없어진다.
 
