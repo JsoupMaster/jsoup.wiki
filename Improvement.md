@@ -1,7 +1,8 @@
 # 팀이 수행한 기능 확장과 설계 개선
 
 ## 확장된 기능 요약
-유저가 파싱 뿐만 아니라 파싱을 하며, image나 url, html file을 Download받을 수 있는 기능을 만들었다.
+
+Jsoup 주로 기조적인 Document Tree 생성, CSS selector query를 동해 해당 nodes 받기는 기능을 제공한다. 주로 crawling할 때 사용하고 싶 기능들을 다 유저가 스스로 구현해야 한다. 유저가 더 쉅게 Jsoup를 사용할 수 있게, 자주 필요하는 image, URL, HTML file을 Download받을 수 있는 기능을 만들었다.
 
 ### 확장된 기능 위치
 
@@ -13,12 +14,105 @@
 
 - Facade 패턴: `Downloader` class는 유저들이 그들이 원하는 파일들을 다운로드 받을 수 있도록 간단한 API를 제공한다.
 
-- Template 패턴: `ImageDownloader`, `UrlsDownloader` and `HtmlDownloader`는  그것들 자신의 `downloadTarget()`를 구현한다. 다른 메소드들 역시 마찬가지이다.
+- Template 패턴: `ImageDownloader`, `UrlsDownloader` and `HtmlDownloader`는  `initial()`, `connect()` 그리고 `downloadTarget()` 세 step있다. 그중에서 필요하는 내용 자이 따라서 그것들 자신의 `downloadTarget()`를 구현한다. 다른 메소드들 역시 마찬가지이다.
 
-- Simple Factory 패턴: 유저와 `Downloader` 클래스 사이의 abstraction을 추가했다.
+- Simple Factory 패턴: 유저와 `Downloader` 클래스 사이의 abstraction을 추가하고 Client 쪽 code 수정할 필요가 없이,  `Downloader`의 implementation를수할 수 있다. 
 
 ![image](https://user-images.githubusercontent.com/19348185/70141239-f574ac80-16d9-11ea-83b1-a0651e310132.png)
 
+```java
+// abstract Downloader
+public abstract class Downloader {
+
+    protected String url;
+    protected String storePath;
+    protected Document doc;
+
+    public final void download(String url, String storePath) {
+        initial(url, storePath);
+        connect();
+        downloadTarget();
+    }
+
+    private void initial(String url, String storePath) {
+        // todo: check if the given url is valid
+        this.url = url;
+
+        if (storePath.substring(storePath.length() - 1) != "/")
+            this.storePath = storePath + "/";
+        else
+            this.storePath = storePath;
+    }
+
+    private void connect() {
+        try {
+            doc = Jsoup.connect(url).get();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+    abstract void downloadTarget();
+}
+
+// concrete Downloader
+public class HtmlDownloader extends Downloader {
+
+    @Override
+    void downloadTarget() {
+
+        Set<String> urls = new HashSet<>();
+        Elements urlsOnPage = doc.select("a[href]");
+
+        for (Element el : urlsOnPage) {
+            String url = el.attr("abs:href");
+            if (!urls.contains(url)) {
+                urls.add(url);
+                downloadHtml(url);
+            }
+        }
+    }
+
+    private void downloadHtml(String url) {
+
+        String name = url.substring(url.lastIndexOf("/") + 1);
+        name = name.replace('?', '_');
+
+        if (name.equalsIgnoreCase("") || name == null)
+            return;
+
+        System.out.println("Saving: " + name);
+
+        try (OutputStreamWriter out = new OutputStreamWriter(new FileOutputStream(new java.io.File(storePath + name + ".html")))) {
+            Connection.Response urlResponse = Jsoup.connect(url).ignoreContentType(true).execute();
+
+            out.write(urlResponse.body());
+
+            out.close();
+
+            System.out.println("HTML saved");
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+}
+
+// Simple factory
+public class DownloaderFactory {
+
+    public Downloader create(String name) {
+        if (name == "ImageDownloader") {
+            return new ImageDownloader();
+        } else if (name == "UrlsDownloader") {
+            return new UrlsDownloader();
+        } else if (name == "HtmlDownloader") {
+            return new HtmlDownloader();
+        } else {
+            return null;
+        }
+    }
+}
+```
 
 ## 설계 개선 내용 요약
 Package간 dependency를 줄이고 응집성을 높이기 위해, 클래스를 적절한 패키지로 옮겨주었다.
@@ -28,7 +122,7 @@ Package간 dependency를 줄이고 응집성을 높이기 위해, 클래스를 �
 
 ## 상세한 변경 내용 설명 및 기존 설계/코드와의 비교
 
-## `Tag Class Problem`
+## `Tag` Class Problem
 
 해당 문제는 `org.jsoup.parser`의 `Tag` Class에 있다.
 
@@ -75,7 +169,7 @@ https://github.com/JsoupMaster/jsoup/blob/8d1d503913a68e549b5c4a94717c62cf3f6450
 
 ## 도입된 설계 패턴 및 설계 원칙과 적용 이유.
 
-## `Tag Class Improvement`
+## `Tag` Class Improvement
 
 메모리의 낭비를 방지하기 위해, `Singleton` 패턴으로 unknown `Tag` 객체 생성 부분을 바꿨다.
 
