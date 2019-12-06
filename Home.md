@@ -7,19 +7,36 @@
 |주광우|20165953|[z1ggy-o](https://github.com/z1ggy-o)|
 
 ## Jsoup 소개
-링크
+
+[Jsoup](https://github.com/JsoupMaster/jsoup/wiki/Jsoup-Introduction)
 
 ## 설계 Overview
-링크
+
+[Design Overview](https://github.com/JsoupMaster/jsoup/wiki/DesignOverview)
 
 ## 이미 적용 되어 있는 디자인 패턴 
-링크
+
+[State Pattern Page](https://github.com/JsoupMaster/jsoup/wiki/State-Pattern)
+
+[Strategy Pattern Page](https://github.com/JsoupMaster/jsoup/wiki/Strategy-Pattern)
+
+[Singleton Pattern Page](https://github.com/JsoupMaster/jsoup/wiki/Singleton-Pattern)
+
+[Iterator Pattern Page](https://github.com/JsoupMaster/jsoup/wiki/Iterator-Pattern)
+
+[Facade Pattern Page](https://github.com/JsoupMaster/jsoup/wiki/Facade-Pattern)
+
+[Composite Pattern Page](https://github.com/JsoupMaster/jsoup/wiki/Composite-Pattern)
+
+[Template Method Pattern Page](https://github.com/JsoupMaster/jsoup/wiki/Template-Method-Pattern)
 
 ## 수행한 기능 확장 및 설계 개선
-링크
+
+[Improvement Page](https://github.com/JsoupMaster/jsoup/wiki/Improvement)
 
 ## 테스트 수행 내역
-링크
+
+[Test Code and Result Page](https://github.com/JsoupMaster/jsoup/wiki/Test-Code-and-Result)
 
 ## GitHub 프로젝트 활용 요약
-링크
+
