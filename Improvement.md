@@ -114,15 +114,12 @@ public class DownloaderFactory {
 }
 ```
 
-## 설계 개선 내용 요약
+## 설계 개선 내용
 Package간 dependency를 줄이고 응집성을 높이기 위해, 클래스를 적절한 패키지로 옮겨주었다.
 
 또한, Tag 클래스를 완전한 Singleton 패턴으로 바꿔 문제를 해결하고자 했다. 
 
-
-## 상세한 변경 내용 설명 및 기존 설계/코드와의 비교
-
-## `Tag` Class Problem
+### `Tag` Class Problem
 
 해당 문제는 `org.jsoup.parser`의 `Tag` Class에 있다.
 
@@ -167,9 +164,9 @@ public class QueryParser {
 https://github.com/JsoupMaster/jsoup/blob/8d1d503913a68e549b5c4a94717c62cf3f64507a/src/main/java/org/jsoup/select/QueryParser.java#L17-L21
 
 
-## 도입된 설계 패턴 및 설계 원칙과 적용 이유.
+### 도입된 설계 패턴 및 설계 원칙과 적용 이유.
 
-## `Tag` Class Improvement
+#### `Tag` Class Improvement
 
 메모리의 낭비를 방지하기 위해, `Singleton` 패턴으로 unknown `Tag` 객체 생성 부분을 바꿨다.
 
@@ -210,26 +207,28 @@ Unit 테스트 코드는 `TagTest.java`와 `TagTestMultithreading.java`에서 �
 
 즉, `Tag` 클래스를 unknown 태그들에 대해 `Singleton`으로 만들기 위해서는 unknown tag들과 관련된 모든 parsing 부분들을 수정해야 했다. 따라서 `Tag` 클래스 수정은 하지 않기로 결정했다. 
 
-## `TokenQueue Class Improvement`
+#### `TokenQueue Class Improvement`
 
 package dependency를 줄이기 위해, `TokenQueue` class를 `org.jsoup.nodes`에서 to `org.jsoup.select`로 이동시켰다.
 
-## `Selector Class Improvement`
+#### `Selector Class Improvement`
 
-### Function Improvement :
+- Function Improvement:
 
-`selectLast` method를 추가했다.
+  - `selectLast` method를 추가했다.
 
-## `Collector Class Improvement`
+#### `Collector` Class Improvement
 
-### Function Improvement : 
+- Function Improvement: 
+  - `findLast` method를 추가했다.
 
-`findLast` method를 추가했다.
+### `NodeTraversor Class Improvement`
 
-## `NodeTraversor Class Improvement`
+#### Function Improvement
 
-### Function Improvement
-이전의 `NodeTraversor` Class 대신 `HeadToTailTraversor` Class가 추가되었다. 
+이전의 `NodeTraversor` Class 중 Depth-first traverse하나의 traverse방식을 만 제공한다. 필요를 따라서 다른 traverse를 사용해야 할 가능성도 있어서. 여기서 우리 `NodeTraversor`를 `interface`로 개선한다. 나중에 쉽게 필요하는 traversor구현해서 사용 할 수 있다.
+
+
 
 `Collector` Class의 `findLast` method에서 사용되는 `TailToHeadTraversor` Class가 추가되었다. 
 
@@ -237,16 +236,115 @@ package dependency를 줄이기 위해, `TokenQueue` class를 `org.jsoup.nodes`�
 
 #### 이전
 ![UML](https://user-images.githubusercontent.com/19328795/70142731-433ee400-16dd-11ea-9678-f9b422acd86e.jpg)
+
 * Strategy 패턴
   * 사용되지 않음.
 
 #### 현재
 ![NodeTraversor Pattern Improve](https://user-images.githubusercontent.com/47529632/70321097-cbea8b00-1869-11ea-9637-378ad4173930.PNG)
 
-* Template Method 패턴
+* Strategy 패턴
   * `NodeTraversor` Class를 Interface로 바꾸었다.
-  * `HeadToTailTraversor` Class와 `TailToHeadTraversor` Class는 `NodeTraversor` Interface를 상속받는다.
+  * `HeadToTailTraversor` Class와 `TailToHeadTraversor` Class는 `NodeTraversor` Interface를 구현한다.
 
+```java
+public interface NodeTraversor {
+
+    public void traverse(NodeVisitor visitor, Node root);
+
+    public void traverse(NodeVisitor visitor, Elements elements);
+
+    public FilterResult filter(NodeFilter filter, Node root);
+
+    public void filter(NodeFilter filter, Elements elements);
+}
+
+public class HeadToTailTraversor implements NodeTraversor {
+    /**
+     * Start a depth-first traverse of the root and all of its descendants.
+     * @param visitor Node visitor.
+     * @param root the root node point to traverse.
+     */
+    public void traverse(NodeVisitor visitor, Node root) {
+        Node node = root;
+        int depth = 0;
+
+        while (node != null) {
+            visitor.head(node, depth);
+            if (node.childNodeSize() > 0) {
+                node = node.childNode(0);
+                depth++;
+            } else {
+                while (node.nextSibling() == null && depth > 0) {
+                    visitor.tail(node, depth);
+                    node = node.parentNode();
+                    depth--;
+                }
+                visitor.tail(node, depth);
+                if (node == root)
+                    break;
+                node = node.nextSibling();
+            }
+        }
+    }
+
+    /**
+     * Start a depth-first traverse of all elements.
+     * @param visitor Node visitor.
+     * @param elements Elements to filter.
+     */
+    public void traverse(NodeVisitor visitor, Elements elements) {
+        Validate.notNull(visitor);
+        Validate.notNull(elements);
+        for (Element el : elements)
+            traverse(visitor, el);
+    }
+...
+}
+
+public class HeadToTailTraversor implements NodeTraversor {
+    /**
+     * Start a depth-first traverse of the root and all of its descendants.
+     * @param visitor Node visitor.
+     * @param root the root node point to traverse.
+     */
+    public void traverse(NodeVisitor visitor, Node root) {
+        Node node = root;
+        int depth = 0;
+
+        while (node != null) {
+            visitor.head(node, depth);
+            if (node.childNodeSize() > 0) {
+                node = node.childNode(0);
+                depth++;
+            } else {
+                while (node.nextSibling() == null && depth > 0) {
+                    visitor.tail(node, depth);
+                    node = node.parentNode();
+                    depth--;
+                }
+                visitor.tail(node, depth);
+                if (node == root)
+                    break;
+                node = node.nextSibling();
+            }
+        }
+    }
+
+    /**
+     * Start a depth-first traverse of all elements.
+     * @param visitor Node visitor.
+     * @param elements Elements to filter.
+     */
+    public void traverse(NodeVisitor visitor, Elements elements) {
+        Validate.notNull(visitor);
+        Validate.notNull(elements);
+        for (Element el : elements)
+            traverse(visitor, el);
+    }
+...
+}
+```
 
 ## `Node Class Improvement`
 
