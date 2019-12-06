@@ -1,7 +1,13 @@
-## 우리 팀 소개
-학번, 이름, 깃헙 아이디
+## 팀 멤버
+
+| 이름 | 학번 | Github ID |
+| - | - | - |
+|김희성|20122372|[hsebs](https://github.com/hsebs)|
+|김경태|20175119|[compass0](https://github.com/compass0)|
+|주광우|20165953|[z1ggy-o](https://github.com/z1ggy-o)|
 
 ## Jsoup 소개
+링크
 
 ## 설계 Overview
 링크
