@@ -26,8 +26,6 @@
 
 [Facade Pattern](https://github.com/JsoupMaster/jsoup/wiki/Facade-Pattern)
 
-[Composite Pattern](https://github.com/JsoupMaster/jsoup/wiki/Composite-Pattern)
-
 [Template Method Pattern](https://github.com/JsoupMaster/jsoup/wiki/Template-Method-Pattern)
 
 ## 수행한 기능 확장 및 설계 개선
