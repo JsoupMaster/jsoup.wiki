@@ -29,4 +29,5 @@
 
 ### 팀원별 기여를 잘 나타낼 수 있는 각종 자료
 
-![image](https://user-images.githubusercontent.com/47529632/70294182-07fbfc80-1826-11ea-81ab-0f215b38c81b.png)
+![contribution1](https://user-images.githubusercontent.com/47529632/70294182-07fbfc80-1826-11ea-81ab-0f215b38c81b.png)
+![contribution2](https://user-images.githubusercontent.com/47529632/70324343-98f8c500-1872-11ea-843b-c0f39d3b4df1.PNG)
