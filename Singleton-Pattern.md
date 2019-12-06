@@ -88,13 +88,13 @@ public class Tag {
 }
 ```
 
-먼저, Tag 클래스는 외부에서 자신의 객체를 생성할 수 없도록 생성자를 private으로 선언하였다. 
+먼저, `Tag` 클래스는 외부에서 자신의 객체를 생성할 수 없도록 생성자를 `private`으로 선언하였다. 
 
-또, Tag 객체들을 담고 있는 Map인 tags도 private으로 선언하고, final static형으로 선언하면서 동시에 초기화까지 하여 하나의 tags map밖에 없도록 하였다.
+또, `Tag` 객체들을 담고 있는 `Map`인 `tags`도 `private`으로 선언하고, `final static`형으로 선언하면서 동시에 초기화까지 하여 하나의 tags map밖에 없도록 하였다.
 
 이렇게 선언한 tags map에는
 
-코드 아래에 static하게 정의된 blockTags, inlineTags등 internal static initialiser들이 있는데,  register 함수를 통해 이것들이 tags map에 compile time에 넣어진다.
+코드 아래에 static하게 정의된 blockTags, inlineTags등 internal static initialiser들이 있는데,  register 함수를 통해 이것들이 tags map에 넣어진다.
 
 ### 판단 근거
 
@@ -102,11 +102,11 @@ Singleton Pattern Class Diagram
 ![Singleton Class Diagram](https://user-images.githubusercontent.com/47529632/70222161-ef8bd380-178c-11ea-99a1-22ff34373677.PNG)
 
 
-한편, Tag 의 클래스 다이어그램은 전형적인 Singleton Pattern의 클래스 다이어그램과 동일했다.
+한편, `Tag`의 클래스 다이어그램은 전형적인 Singleton Pattern의 클래스 다이어그램과 동일했다.
 
 Singleton 패턴은 특정 클래스가 한 시스템에서 하나의 instance만을 가지도록 함으로써, singleton 객체에 대해 controlled access를 부가하고자 할 때 적용하는 패턴이다.
 
-Tags 클래스 또한 각 토큰에 맞는 Tag들을 compile time에 모두 생성한 후, 이에 접근만 할 수 있고 새로운 tags map을 만들거나 그 tags map에 추가 할 수 없도록 만들었다.
+Tags 클래스 또한 각 토큰에 맞는 Tag들을 class실행 시작할 때 모두 생성한 후, 이에 접근만 할 수 있고 새로운 tags map을 만들거나 그 tags map에 추가 할 수 없도록 만들었다.
 
 Tag는 한번 그 객체를 하나만 만든 후, 그것을 계속 재사용하면 되므로 적절한 패턴이라고 볼 수 있다.
 
